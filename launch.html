@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Ara — Grand Launch</title>
+  <script>
+    // After launching, opening launch.html redirects straight to the live site (use ?preview=1 to rehearse)
+    try {
+      var params = new URLSearchParams(window.location.search);
+      if (!params.has('preview') && localStorage.getItem('createara_launched') === '1') {
+        window.location.replace('index.html');
+      }
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Chonburi&family=Noto+Sans+Malayalam:wght@500;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --coral: #C95655;
+      --coral-deep: #A53B3B;
+      --sage: #7A915D;
+      --choco: #4A200E;
+      --bg-page: #E3CCB5;
+      --surface: #EFE0CE;
+      --text-muted: #683E2B;
+      --border-soft: #B4937A;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: 'Nunito', 'Noto Sans Malayalam', system-ui, sans-serif;
+      color: var(--choco);
+      background:
+        radial-gradient(circle at 20% 22%, rgba(217, 176, 152, 0.92) 0%, transparent 52%),
+        radial-gradient(circle at 82% 76%, rgba(184, 196, 159, 0.85) 0%, transparent 55%),
+        linear-gradient(145deg, #E6D1BC 0%, #DFC3AE 48%, #D4B5A7 100%);
+      -webkit-user-select: none;
+      user-select: none;
+      overflow-x: hidden;
+    }
+
+    .launch-screen {
+      position: relative;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.25rem;
+      text-align: center;
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .launch-screen.is-leaving {
+      opacity: 0;
+      transform: scale(1.03);
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    .launch-content {
+      position: relative;
+      z-index: 5;
+      width: min(620px, 94vw);
+    }
+
+    .launch-tag {
+      display: inline-block;
+      font-family: 'Caveat', cursive;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--coral-deep);
+      margin-bottom: 0.5rem;
+    }
+
+    .launch-logo {
+      width: min(360px, 78vw);
+      height: auto;
+      margin: 0 auto 1.15rem;
+      display: block;
+      filter: drop-shadow(0 16px 32px rgba(68, 29, 17, 0.22));
+      animation: floatLogo 3.6s ease-in-out infinite;
+    }
+
+    @keyframes floatLogo {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .launch-title {
+      font-family: 'Chonburi', Georgia, serif;
+      font-size: clamp(1.65rem, 3.6vw, 2.45rem);
+      line-height: 1.2;
+      margin: 0 0 0.7rem;
+      color: var(--choco);
+    }
+
+    .launch-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin: 0 auto 1.8rem;
+      max-width: 48ch;
+      font-weight: 700;
+    }
+
+    .launch-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      padding: 1rem 2.4rem;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      background: linear-gradient(135deg, var(--coral) 0%, var(--coral-deep) 100%);
+      color: #FFFFFF;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(165, 59, 59, 0.38);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .launch-btn:hover:not(:disabled) {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 16px 34px rgba(165, 59, 59, 0.45);
+    }
+
+    .launch-btn:disabled {
+      cursor: default;
+      transform: scale(1.02);
+    }
+
+    .launch-status {
+      margin-top: 1rem;
+      font-family: 'Caveat', cursive;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #5C7242;
+      min-height: 2rem;
+    }
+
+    .launch-mentors {
+      margin-top: 1.6rem;
+      display: inline-block;
+      padding: 0.48rem 1.15rem;
+      border-radius: 999px;
+      background: rgba(239, 224, 206, 0.78);
+      border: 1.5px solid var(--border-soft);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .launch-credit {
+      margin-top: 1.35rem;
+      font-size: 0.84rem;
+    }
+
+    .launch-credit a {
+      color: var(--choco);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .launch-credit a:hover {
+      color: var(--coral-deep);
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <main id="launch-screen" class="launch-screen">
+    <div class="launch-content">
+      <span class="launch-tag">Welcome Makers &amp; Guests</span>
+      <img src="images/createara.png" alt="Create Ara Logo" class="launch-logo" />
+
+      <h1 class="launch-title">Ready to Unveil Create <span lang="ml">അറ</span></h1>
+      <p class="launch-subtitle">
+        Pipe Cleaner, Vision Board, Crochet, Clay Model, Paper Craft, Doodle, Painting, Embroidery &amp; Mehandi.
+      </p>
+
+      <button type="button" id="launch-now-btn" class="launch-btn">
+        <span>Launch Create Ara</span>
+      </button>
+
+      <div id="launch-status" class="launch-status" aria-live="polite"></div>
+
+      <div class="launch-mentors">
+        Mentors: Minha Fathima &bull; Safwanan C &bull; Fathima Liya M
+      </div>
+
+      <p class="launch-credit">
+        <a href="https://www.linkedin.com/in/fathimafarhakk" target="_blank" rel="noopener noreferrer">
+          Developed with ❤️ by <strong>Fathima Farha KK</strong>
+        </a>
+      </p>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      const btn = document.getElementById('launch-now-btn');
+      const statusEl = document.getElementById('launch-status');
+      const screen = document.getElementById('launch-screen');
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      let launched = false;
+
+      function burstConfetti() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.scale(dpr, dpr);
+
+        const colors = ['#C95655', '#7A915D', '#F6DEC3', '#DFAC8B', '#4A200E', '#EA827E'];
+        const pieces = Array.from({ length: 110 }, (_, i) => {
+          const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.9;
+          const speed = 7 + Math.random() * 11;
+          return {
+            x: w / 2 + (Math.random() - 0.5) * 80,
+            y: h * 0.56,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 2,
+            size: 6 + Math.random() * 7,
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.25,
+            color: colors[i % colors.length],
+            shape: i % 3
+          };
+        });
+
+        function tick() {
+          ctx.clearRect(0, 0, w, h);
+          pieces.forEach((p) => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.28;
+            p.vx *= 0.99;
+            p.rot += p.vRot;
+
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            if (p.shape === 0) {
+              ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
+            } else if (p.shape === 1) {
+              ctx.beginPath();
+              ctx.arc(0, 0, p.size * 0.42, 0, Math.PI * 2);
+              ctx.fill();
+            } else {
+              ctx.beginPath();
+              ctx.moveTo(0, -p.size / 2);
+              ctx.lineTo(p.size / 2, p.size / 2);
+              ctx.lineTo(-p.size / 2, p.size / 2);
+              ctx.closePath();
+              ctx.fill();
+            }
+            ctx.restore();
+          });
+          requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      function triggerLaunch() {
+        if (launched) return;
+        launched = true;
+        btn.disabled = true;
+        btn.innerHTML = '<span>Launching Create Ara...</span>';
+        statusEl.textContent = "We're live! Welcome to Create Ara ✨";
+
+        try {
+          localStorage.setItem('createara_launched', '1');
+          // Reset welcome session so the 2-part logo reveal plays right on entry
+          sessionStorage.removeItem('createara_welcomed_session');
+        } catch (e) {}
+
+        burstConfetti();
+
+        setTimeout(() => {
+          screen.classList.add('is-leaving');
+          setTimeout(() => {
+            window.location.href = 'index.html';
+          }, 520);
+        }, 1450);
+      }
+
+      btn.addEventListener('click', triggerLaunch);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Ara — A Cozy Space for Makers</title>
+  <meta name="description" content="Create Ara — A warm, welcoming handmade craft gallery for crochet, knitting, doodles, sketches, paintings, paper crafts, embroidery, clay, and DIY." />
+
+  <!-- Fonts: Retro display serif (Chonburi), handwritten accent (Caveat), clean body (Nunito), Malayalam support (Noto Sans Malayalam) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Chonburi&family=Noto+Sans+Malayalam:wght@500;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <script>
+    try {
+      if (!sessionStorage.getItem('createara_welcomed_session')) {
+        document.documentElement.classList.add('welcome-intro-active');
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <!-- Subtle paper texture overlay -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- FULL-SCREEN BORDERLESS CRAFT-DESK LOGO REVEAL (first visit per session) -->
+  <div id="welcome-modal" class="welcome-backdrop hidden" role="dialog" aria-modal="true" aria-label="Create Ara Logo">
+    <button type="button" id="welcome-enter-btn" class="welcome-close-btn" aria-label="Close">&times;</button>
+    <div class="welcome-stage">
+      <canvas id="welcome-craft-canvas" class="welcome-craft-canvas" aria-hidden="true"></canvas>
+      <img
+        id="welcome-final-logo"
+        src="images/createara.png"
+        alt="Create Ara Logo"
+        class="welcome-logo-final"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+      />
+      <div class="logo-fallback logo-fallback--large" style="display:none;" aria-hidden="true">
+        <span class="logo-fallback-top">CREATE</span>
+        <span class="logo-fallback-ml" lang="ml">അറ</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKY HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#gallery" class="brand-lockup" data-nav="gallery" aria-label="Create Ara Home">
+        <span class="header-logo-chip">
+          <img
+            src="images/createara.png"
+            alt="Create Ara"
+            class="header-logo-img"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <span class="logo-fallback logo-fallback--mini" style="display:none;" aria-hidden="true">
+            <span class="mini-top">C</span>
+            <span class="mini-ml" lang="ml">അ</span>
+          </span>
+        </span>
+        <span class="brand-wordmark">
+          <span class="brand-main">CREATE <span class="brand-ml" lang="ml">അറ</span></span>
+          <span class="brand-sub">Create Ara • Makers Board</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#gallery" class="nav-link" data-nav="gallery">Gallery</a>
+        <a href="#team" class="nav-link" data-nav="team">Meet the Team</a>
+        <a href="#guidelines" class="nav-link" data-nav="guidelines">Guidelines</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="theme-toggle-btn" class="icon-btn" aria-label="Toggle dark mode" title="Switch light / dark mode">
+          <span id="theme-icon-sun" class="theme-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </span>
+          <span id="theme-icon-moon" class="theme-icon hidden" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+          </span>
+        </button>
+
+        <a href="#upload" class="btn btn-primary cta-share-desktop" data-nav="upload">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Share your work</span>
+        </a>
+
+        <button type="button" id="mobile-menu-btn" class="icon-btn mobile-only" aria-label="Open menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav-drawer" class="mobile-drawer hidden">
+      <a href="#gallery" class="mobile-nav-link" data-nav="gallery">Gallery</a>
+      <a href="#team" class="mobile-nav-link" data-nav="team">Meet the Team</a>
+      <a href="#guidelines" class="mobile-nav-link" data-nav="guidelines">Community Guidelines</a>
+      <a href="#upload" class="btn btn-primary btn-block" data-nav="upload">+ Share your work</a>
+    </div>
+  </header>
+
+  <!-- ALWAYS-VISIBLE MOBILE FLOATING CTA -->
+  <a href="#upload" id="mobile-floating-cta" class="floating-share-btn" data-nav="upload">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+    <span>Share your work</span>
+  </a>
+
+  <!-- MAIN APPLICATION VIEWS -->
+  <main id="app-main">
+    <!-- 1. GALLERY / HOME VIEW -->
+    <section id="view-gallery" class="app-view">
+      <!-- Warm Hero Banner -->
+      <div class="hero-band">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <span class="handwritten-tag">Craft &amp; Kindness</span>
+            <h1 class="hero-title">
+              Pin your handmade magic on the <span class="highlight-coral">Create <span lang="ml">അറ</span></span> board
+            </h1>
+            <p class="hero-subtitle">
+              Pipe Cleaner, Vision Board, Crochet, Clay Model, Paper Craft, Doodle, Painting, Embroidery &amp; Mehandi. Share what your hands made today.
+            </p>
+            <div class="hero-cta-row">
+              <a href="#upload" class="btn btn-primary btn-lg" data-nav="upload">Share your work</a>
+              <a href="#team" class="btn btn-soft" data-nav="team">Meet the team</a>
+            </div>
+          </div>
+          <!-- Featured Creation of the Week -->
+          <div id="featured-spotlight" class="featured-spotlight"></div>
+        </div>
+      </div>
+
+      <!-- Hand-drawn Squiggle Divider -->
+      <div class="container">
+        <div class="sketch-divider" aria-hidden="true">
+          <svg viewBox="0 0 600 18" preserveAspectRatio="none"><path d="M2 9 Q 35 2, 70 9 T 140 9 T 210 9 T 280 9 T 350 9 T 420 9 T 490 9 T 560 9 T 598 9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+
+      <!-- Filter Bar, Search & Sort -->
+      <div class="container controls-section">
+        <div class="controls-top-row">
+          <div class="search-wrap">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input
+              type="search"
+              id="gallery-search"
+              class="search-input"
+              placeholder="Search crafts, makers, or materials..."
+              aria-label="Search creations"
+            />
+            <button type="button" id="clear-search-btn" class="clear-search hidden" aria-label="Clear search">&times;</button>
+          </div>
+
+          <div class="sort-wrap">
+            <label for="gallery-sort" class="sort-label">Sort by:</label>
+            <select id="gallery-sort" class="sort-select" aria-label="Sort creations">
+              <option value="newest">Newest</option>
+              <option value="most-loved">Most Loved</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="category-pills" class="category-pills" role="tablist" aria-label="Filter by craft category"></div>
+        <div id="active-filter-banner" class="active-filter-banner hidden"></div>
+      </div>
+
+      <!-- Masonry Gallery Grid -->
+      <div class="container gallery-container">
+        <div id="masonry-grid" class="masonry-grid" aria-live="polite"></div>
+        <div id="gallery-empty" class="empty-state hidden">
+          <div class="empty-doodle" aria-hidden="true">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="28" stroke="currentColor" stroke-width="2.5" stroke-dasharray="6 5"/><path d="M22 36c3 4 17 4 20 0M24 25h.01M40 25h.01" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+          </div>
+          <h3>No creations match that yet</h3>
+          <p>Try clearing a filter, or be the first maker to pin something in this category!</p>
+          <div class="empty-actions">
+            <button type="button" id="reset-filters-btn" class="btn btn-soft">Show all crafts</button>
+            <a href="#upload" class="btn btn-primary" data-nav="upload">Share your work</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hand-drawn Divider before Team Section on Home -->
+      <div class="container">
+        <div class="sketch-divider" aria-hidden="true">
+          <svg viewBox="0 0 600 18" preserveAspectRatio="none"><path d="M2 9 Q 35 2, 70 9 T 140 9 T 210 9 T 280 9 T 350 9 T 420 9 T 490 9 T 560 9 T 598 9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+
+      <!-- CORE TEAM SECTION ("Meet the Team") -->
+      <section id="team-section" class="container team-section" aria-labelledby="team-heading">
+        <div class="section-header-center">
+          <span class="handwritten-tag">The Crafters Behind Create Ara</span>
+          <h2 id="team-heading" class="section-title">Meet the Team</h2>
+          <p class="section-desc">
+            A cozy corner kept warm by makers who love celebrating handmade art of every kind.
+          </p>
+        </div>
+        <div id="team-grid" class="team-grid"></div>
+      </section>
+    </section>
+
+    <!-- 2. UPLOAD PAGE (NO LOGIN REQUIRED) -->
+    <section id="view-upload" class="app-view hidden">
+      <div class="container page-narrow">
+        <a href="#gallery" class="back-link" data-nav="gallery">&larr; Back to gallery</a>
+        <div class="form-card">
+          <div class="form-header">
+            <span class="handwritten-tag">Share Your Craft</span>
+            <h1 class="page-title">Share Your Creation</h1>
+            <p class="page-subtitle">Snap a photo (or a few!), enter your name, and pin your handmade work to the board.</p>
+          </div>
+
+          <form id="upload-form" novalidate>
+            <!-- Honeypot spam trap (invisible to humans) -->
+            <div class="hp-field" aria-hidden="true">
+              <label for="website_hp">Leave this empty</label>
+              <input type="text" id="website_hp" name="website_hp" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <!-- Drag & Drop Multi-Photo Upload -->
+            <div class="form-group">
+              <label class="form-label">Photos of your creation <span class="req">*</span></label>
+              <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload creation photos">
+                <input type="file" id="photo-input" accept="image/*" multiple class="sr-only" />
+                <div class="dropzone-icon" aria-hidden="true">
+                  <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="m21 15-4.5-4.5a1.5 1.5 0 0 0-2.1 0L7 18"/></svg>
+                </div>
+                <p class="dropzone-title">Drag &amp; drop photos here, or <span class="dropzone-browse">browse files</span></p>
+                <p class="dropzone-hint">Add multiple photos per post (PNG, JPG, WebP — max 2 MB per photo). First photo becomes the cover.</p>
+              </div>
+              <div id="photo-previews" class="photo-previews hidden"></div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="creator-name" class="form-label">Your Name <span class="req">*</span></label>
+                <input type="text" id="creator-name" class="form-input" placeholder="e.g., Ananya M" required maxlength="60" />
+              </div>
+
+              <div class="form-group">
+                <label for="creator-social" class="form-label">Instagram / Social Handle <span class="opt">(optional)</span></label>
+                <input type="text" id="creator-social" class="form-input" placeholder="e.g., @ananyacrafts or URL" maxlength="100" />
+              </div>
+            </div>
+
+            <!-- Optional Creator Profile Photo -->
+            <div class="form-group">
+              <label class="form-label">Your small profile photo <span class="opt">(optional)</span></label>
+              <div class="avatar-upload-row">
+                <div id="avatar-preview-circle" class="avatar-preview-circle">
+                  <span>You</span>
+                </div>
+                <div class="avatar-upload-controls">
+                  <label for="avatar-input" class="btn btn-soft btn-sm">Choose photo</label>
+                  <input type="file" id="avatar-input" accept="image/*" class="sr-only" />
+                  <button type="button" id="clear-avatar-btn" class="btn btn-ghost btn-sm hidden">Remove</button>
+                  <p class="field-hint">Shown next to your name on your post and creator page.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="creation-category" class="form-label">Category <span class="req">*</span></label>
+              <select id="creation-category" class="form-input" required>
+                <option value="">Select a craft...</option>
+                <option value="Pipe Cleaner">Pipe Cleaner</option>
+                <option value="Vision Board">Vision Board</option>
+                <option value="Crochet">Crochet</option>
+                <option value="Clay Model">Clay Model</option>
+                <option value="Paper Craft">Paper Craft</option>
+                <option value="Doodle">Doodle</option>
+                <option value="Painting">Painting</option>
+                <option value="Embroidery">Embroidery</option>
+                <option value="Mehandi">Mehandi</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="creation-desc" class="form-label">Short Description <span class="opt">(optional)</span></label>
+              <textarea id="creation-desc" class="form-input form-textarea" rows="3" placeholder="Tell fellow makers a little about this piece (optional)..." maxlength="500"></textarea>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="creation-materials" class="form-label">Materials Used <span class="opt">(optional)</span></label>
+                <input type="text" id="creation-materials" class="form-input" placeholder="e.g., Cotton yarn, 3mm hook, linen" maxlength="200" />
+              </div>
+
+              <div class="form-group">
+                <label for="creation-time" class="form-label">Time Taken <span class="opt">(optional)</span></label>
+                <input type="text" id="creation-time" class="form-input" placeholder="e.g., 4 hours, 2 weekends" maxlength="60" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="creation-notes" class="form-label">"How I made it" Note <span class="opt">(optional)</span></label>
+              <textarea id="creation-notes" class="form-input form-textarea" rows="3" placeholder="Share a stitch tip, paper fold trick, or steps for anyone wanting to try!" maxlength="900"></textarea>
+            </div>
+
+            <!-- Required Original Work Checkbox & Friendly Robot Check -->
+            <div class="check-box-panel">
+              <label class="checkbox-row">
+                <input type="checkbox" id="own-work-check" required />
+                <span><strong>This is my own work</strong> — I made this myself and agree to the <a href="#guidelines" data-nav="guidelines">Community Guidelines</a>. <span class="req">*</span></span>
+              </label>
+
+              <label class="checkbox-row robot-check-row">
+                <input type="checkbox" id="human-check" required />
+                <span>I'm a real maker, not a robot <span class="req">*</span></span>
+              </label>
+            </div>
+
+            <div id="upload-error" class="form-error hidden" role="alert"></div>
+
+            <div class="form-submit-row">
+              <a href="#gallery" class="btn btn-soft" data-nav="gallery">Cancel</a>
+              <button type="submit" id="upload-submit-btn" class="btn btn-primary btn-lg" disabled>
+                Pin to Create Ara
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CREATION DETAIL PAGE -->
+    <section id="view-detail" class="app-view hidden">
+      <div class="container">
+        <a href="#gallery" class="back-link" data-nav="gallery">&larr; Back to gallery</a>
+        <div id="detail-content"></div>
+      </div>
+    </section>
+
+    <!-- 4. CREATOR PAGE (NO ACCOUNTS) -->
+    <section id="view-creator" class="app-view hidden">
+      <div class="container">
+        <a href="#gallery" class="back-link" data-nav="gallery">&larr; Back to gallery</a>
+        <div id="creator-header-card" class="creator-header-card"></div>
+        <div id="creator-masonry" class="masonry-grid"></div>
+      </div>
+    </section>
+
+    <!-- 5. COMMUNITY GUIDELINES PAGE -->
+    <section id="view-guidelines" class="app-view hidden">
+      <div class="container page-narrow">
+        <a href="#gallery" class="back-link" data-nav="gallery">&larr; Back to gallery</a>
+        <article class="guidelines-card">
+          <span class="handwritten-tag">Our Shared Craft Table</span>
+          <h1 class="page-title">Community Guidelines</h1>
+          <p class="page-subtitle">
+            Create Ara is built on warmth, curiosity, and pride in things made by hand. We rely on everyone's kindness and creativity to keep this space warm and welcoming.
+          </p>
+
+          <div class="guideline-list">
+            <div class="guideline-item">
+              <div class="guideline-num">1</div>
+              <div>
+                <h3>Only upload your own handmade work</h3>
+                <p>Share crafts, sketches, paintings, stitches, and DIY pieces that you made yourself. Please don't upload someone else's photos or AI-generated images.</p>
+              </div>
+            </div>
+            <div class="guideline-item">
+              <div class="guideline-num">2</div>
+              <div>
+                <h3>Be kind and encouraging in comments</h3>
+                <p>Every maker started as a beginner. Leave warm, thoughtful notes—celebrate the effort, colours, and little details behind each piece.</p>
+              </div>
+            </div>
+            <div class="guideline-item">
+              <div class="guideline-num">3</div>
+              <div>
+                <h3>Credit patterns or inspirations</h3>
+                <p>If you followed a tutorial or pattern by another artist, feel free to mention them in your "How I made it" note.</p>
+              </div>
+            </div>
+            <div class="guideline-item">
+              <div class="guideline-num">4</div>
+              <div>
+                <h3>Keep it respectful &amp; safe</h3>
+                <p>No spam, hate speech, or inappropriate imagery. If you spot something that doesn't belong, use the <strong>Report</strong> button on any post so our team can review it.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="guidelines-cta">
+            <a href="#upload" class="btn btn-primary" data-nav="upload">Share your work</a>
+            <a href="#gallery" class="btn btn-soft" data-nav="gallery">Explore the gallery</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. TEAM ADMIN VIEW (PASSWORD-PROTECTED) -->
+    <section id="view-admin" class="app-view hidden">
+      <div class="container page-narrow">
+        <a href="#gallery" class="back-link" data-nav="gallery">&larr; Back to gallery</a>
+        <div id="admin-content"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- REPORT MODAL -->
+  <div id="report-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="report-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="report-modal-title">Report Creation</h3>
+        <button type="button" id="report-close-btn" class="icon-btn" aria-label="Close report dialog">&times;</button>
+      </div>
+      <p class="modal-desc">Help our core team keep Create Ara warm and authentic. Why are you reporting this post?</p>
+      <form id="report-form">
+        <input type="hidden" id="report-creation-id" />
+        <div class="form-group">
+          <label for="report-reason" class="form-label">Reason</label>
+          <select id="report-reason" class="form-input" required>
+            <option value="Not original work">Not original handmade work</option>
+            <option value="Inappropriate content">Inappropriate or unsafe content</option>
+            <option value="Spam or promotion">Spam or unrelated promotion</option>
+            <option value="Harassment or unkind">Unkind or disrespectful content</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="report-details" class="form-label">Extra note <span class="opt">(optional)</span></label>
+          <textarea id="report-details" class="form-input form-textarea" rows="3" placeholder="Any helpful context for the Create Ara team..."></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="report-cancel-btn" class="btn btn-soft">Cancel</button>
+          <button type="submit" class="btn btn-primary">Send Report</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-title">Create Ara • <span lang="ml">അറ</span></span>
+        <p class="footer-note">Made with warmth for crafters, sketchers, stitchers &amp; DIY makers.</p>
+        <p class="footer-dev-credit">
+          <a href="https://www.linkedin.com/in/fathimafarhakk" target="_blank" rel="noopener noreferrer">
+            Developed with ❤️ by <strong>Fathima Farha KK</strong>
+          </a>
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="#gallery" data-nav="gallery">Gallery</a>
+        <a href="#upload" data-nav="upload">Share your work</a>
+        <a href="#team" data-nav="team">Meet the Team</a>
+        <a href="#guidelines" data-nav="guidelines">Guidelines</a>
+        <a href="#admin" class="footer-admin-link" data-nav="admin">Team Admin</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/welcome-anim.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
