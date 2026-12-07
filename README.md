@@ -1,4 +1,4 @@
-# Create Ara (`CREATE അറ`)
+# Create Ara (`CREATE ആര`)
 
 A warm, welcoming handmade craft showcase website where makers can share crochet, knitting, doodles, paintings, paper crafts, embroidery, clay/pottery, and DIY projects—with **no accounts, no login, and no passwords** for visitors.
 
