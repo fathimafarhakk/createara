@@ -5,7 +5,7 @@ Create Ara assets in this folder:
 
 2. Team member photos:
    images/team/minha.jpg
-   images/team/safwanan.jpg
+   images/team/safwana.jpg
    images/team/fathima.jpg
 
 If any team photo file is missing, the site automatically displays a friendly circular initials placeholder without broken image icons.

@@ -41,7 +41,7 @@ window.CREATE_ARA_DATA = (() => {
   const TEAM_MEMBERS = [
     {
       id: 'minha',
-      name: 'Minha Fathima',
+      name: 'Minha Fathima Allippara',
       qualification: 'B.Com CA',
       role: 'Mentor',
       photo: 'images/team/minha.jpg',
@@ -50,11 +50,11 @@ window.CREATE_ARA_DATA = (() => {
       accent: 'coral'
     },
     {
-      id: 'safwanan',
-      name: 'Safwanan C',
+      id: 'safwana',
+      name: 'Safwana C',
       qualification: 'B.Com CA',
       role: 'Mentor',
-      photo: 'images/team/safwanan.jpg',
+      photo: 'images/team/safwana.jpg',
       bio: '“A creative mind, always exploring new ideas and finding joy in creating.”',
       tilt: '1.8deg',
       accent: 'sage'

@@ -115,9 +115,7 @@
     }
 
     const enterBtn = document.getElementById('welcome-enter-btn');
-    const canvas = document.getElementById('welcome-craft-canvas');
-    const finalLogoImg = document.getElementById('welcome-final-logo');
-    let stopAnim = null;
+    const video = document.getElementById('welcome-video');
     let isClosing = false;
 
     modal.classList.remove('hidden');
@@ -130,34 +128,41 @@
         clearTimeout(welcomeTimerId);
         welcomeTimerId = null;
       }
-      if (stopAnim) {
-        stopAnim();
-        stopAnim = null;
+      if (video && typeof video.pause === 'function') {
+        video.pause();
       }
       document.documentElement.classList.remove('welcome-intro-active');
       modal.classList.add('is-closing');
       setTimeout(() => {
         modal.classList.add('hidden');
         modal.classList.remove('is-closing');
-      }, 300);
+      }, 340);
     };
 
-    if (window.CREATE_ARA_WELCOME_ANIM && canvas) {
-      stopAnim = window.CREATE_ARA_WELCOME_ANIM.start({
-        canvas,
-        img: finalLogoImg,
-        onComplete: () => {
-          // Brief hold so the completed 3D logo is clearly visible before closing
-          welcomeTimerId = setTimeout(closeWelcome, 450);
-        }
+    if (video) {
+      video.currentTime = 0;
+      video.addEventListener('ended', () => {
+        welcomeTimerId = setTimeout(closeWelcome, 320);
       });
+      video.addEventListener('error', () => {
+        welcomeTimerId = setTimeout(closeWelcome, 800);
+      });
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {
+          // If browser blocks autoplay, close smoothly after fallback delay
+          welcomeTimerId = setTimeout(closeWelcome, 3200);
+        });
+      }
+      // Safety cap so popup never stays stuck
+      welcomeTimerId = setTimeout(closeWelcome, 5800);
     } else {
-      welcomeTimerId = setTimeout(closeWelcome, 3900);
+      welcomeTimerId = setTimeout(closeWelcome, 3500);
     }
 
     enterBtn.addEventListener('click', closeWelcome);
     modal.addEventListener('click', (e) => {
-      if (e.target === modal) {
+      if (e.target === modal || e.target === video || e.target.classList.contains('welcome-stage')) {
         closeWelcome();
       }
     });

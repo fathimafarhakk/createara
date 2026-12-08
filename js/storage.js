@@ -395,6 +395,11 @@ window.CREATE_ARA_STORAGE = (() => {
       password: String(password || '')
     });
     if (error) {
+      if (/email not confirmed/i.test(error.message || '')) {
+        throw new Error(
+          'Admin user exists in Supabase, but its email is not confirmed yet. Confirm admin@createara.local in Supabase Authentication → Users or SQL Editor.'
+        );
+      }
       throw new Error(error.message || 'Incorrect password or Team Admin user not configured in Supabase Auth.');
     }
     return data;
