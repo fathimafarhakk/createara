@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Create Ara — Grand Launch</title>
+  <title>Create Ara — Grand Launch Ceremony</title>
   <script>
     // After launching, opening launch.html redirects straight to the live site (use ?preview=1 to rehearse)
     try {
       var params = new URLSearchParams(window.location.search);
-      if (!params.has('preview') && localStorage.getItem('createara_launched') === '1') {
+      if (!params.has('preview') && localStorage.getItem('createara_ribbon_launched') === '1') {
         window.location.replace('index.html');
       }
     } catch (e) {}
@@ -18,14 +18,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Chonburi&family=Noto+Sans+Malayalam:wght@500;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --coral: #C95655;
-      --coral-deep: #A53B3B;
-      --sage: #7A915D;
+      --maroon-bright: #962238;
+      --maroon: #6E1423;
+      --maroon-deep: #4A0B16;
+      --gold: #F2D29B;
+      --gold-deep: #C59B57;
+      --sage: #6F8B48;
       --choco: #4A200E;
-      --bg-page: #E3CCB5;
-      --surface: #EFE0CE;
       --text-muted: #683E2B;
-      --border-soft: #B4937A;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -36,29 +36,13 @@
       font-family: 'Nunito', 'Noto Sans Malayalam', system-ui, sans-serif;
       color: var(--choco);
       background:
-        radial-gradient(circle at 20% 22%, rgba(217, 176, 152, 0.92) 0%, transparent 52%),
-        radial-gradient(circle at 82% 76%, rgba(184, 196, 159, 0.85) 0%, transparent 55%),
-        linear-gradient(145deg, #E6D1BC 0%, #DFC3AE 48%, #D4B5A7 100%);
+        radial-gradient(circle at 50% 35%, rgba(255, 245, 232, 0.92) 0%, transparent 55%),
+        radial-gradient(circle at 18% 82%, rgba(150, 34, 56, 0.14) 0%, transparent 48%),
+        linear-gradient(155deg, #F6E9DA 0%, #EAD6C2 55%, #DEC2AF 100%);
       -webkit-user-select: none;
       user-select: none;
       overflow-x: hidden;
-    }
-
-    .launch-screen {
-      position: relative;
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem 1.25rem;
-      text-align: center;
-      transition: opacity 0.55s ease, transform 0.55s ease;
-    }
-
-    .launch-screen.is-leaving {
-      opacity: 0;
-      transform: scale(1.03);
+      overflow-y: auto;
     }
 
     #confetti-canvas {
@@ -67,107 +51,228 @@
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 20;
+      z-index: 40;
     }
 
-    .launch-content {
+    /* Royal Maroon Satin Valance at top */
+    .maroon-valance {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 22px;
+      z-index: 15;
+      background: linear-gradient(180deg, var(--maroon-deep) 0%, var(--maroon) 70%, var(--maroon-bright) 100%);
+      border-bottom: 2px solid var(--gold);
+      box-shadow: 0 6px 18px rgba(74, 11, 22, 0.28);
+    }
+
+    .launch-screen {
       position: relative;
-      z-index: 5;
-      width: min(620px, 94vw);
+      min-height: 100dvh;
+      width: 100vw;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2.2rem 1.25rem;
+      text-align: center;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .launch-screen.is-leaving {
+      opacity: 0;
+      transform: scale(1.03);
+    }
+
+    .launch-header {
+      position: relative;
+      z-index: 10;
+      width: min(620px, 92vw);
+      margin-bottom: 1.4rem;
     }
 
     .launch-tag {
       display: inline-block;
       font-family: 'Caveat', cursive;
-      font-size: 1.65rem;
+      font-size: 1.7rem;
       font-weight: 700;
-      color: var(--coral-deep);
-      margin-bottom: 0.5rem;
+      color: var(--maroon);
+      margin-bottom: 0.35rem;
     }
 
     .launch-logo {
-      width: min(360px, 78vw);
+      width: min(300px, 70vw);
       height: auto;
-      margin: 0 auto 1.15rem;
+      margin: 0 auto 0.85rem;
       display: block;
-      filter: drop-shadow(0 16px 32px rgba(68, 29, 17, 0.22));
-      animation: floatLogo 3.6s ease-in-out infinite;
+      filter: drop-shadow(0 16px 30px rgba(68, 29, 17, 0.2));
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.7s ease;
     }
 
-    @keyframes floatLogo {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-7px); }
+    .launch-screen.is-unfolded .launch-logo {
+      transform: scale(1.08) translateY(8px);
+      filter: drop-shadow(0 22px 42px rgba(110, 20, 35, 0.28));
     }
 
     .launch-title {
       font-family: 'Chonburi', Georgia, serif;
-      font-size: clamp(1.65rem, 3.6vw, 2.45rem);
+      font-size: clamp(1.5rem, 3.2vw, 2.25rem);
       line-height: 1.2;
-      margin: 0 0 0.7rem;
+      margin: 0 0 0.45rem;
       color: var(--choco);
     }
 
     .launch-subtitle {
-      font-size: 1.05rem;
+      font-size: 0.98rem;
       color: var(--text-muted);
-      margin: 0 auto 1.8rem;
+      margin: 0 auto;
       max-width: 48ch;
       font-weight: 700;
     }
 
-    .launch-btn {
+    /* ======================================================================
+       Full-Width Maroon Satin Ribbon & Unfolding Ceremony Band
+       ====================================================================== */
+    .ribbon-stage {
+      position: relative;
+      width: 100vw;
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+      margin: 0.4rem 0 0.8rem;
+      perspective: 900px;
+    }
+
+    .ribbon-half {
+      position: absolute;
+      top: 50%;
+      width: 52vw;
+      height: 46px;
+      margin-top: -23px;
+      background: linear-gradient(
+        180deg,
+        #4A0B16 0%,
+        #8D1D33 22%,
+        #A62B43 46%,
+        #6E1423 76%,
+        #420812 100%
+      );
+      box-shadow:
+        0 10px 24px rgba(52, 8, 16, 0.38),
+        inset 0 2px 0 rgba(242, 210, 155, 0.65),
+        inset 0 -2px 0 rgba(242, 210, 155, 0.55);
+      transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
+    }
+
+    /* Stitched gold dashed thread detail on satin ribbon */
+    .ribbon-half::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 5px;
+      bottom: 5px;
+      border-top: 1.5px dashed rgba(242, 210, 155, 0.75);
+      border-bottom: 1.5px dashed rgba(242, 210, 155, 0.75);
+      pointer-events: none;
+    }
+
+    .ribbon-left {
+      left: 0;
+      transform-origin: left center;
+    }
+
+    .ribbon-right {
+      right: 0;
+      transform-origin: right center;
+    }
+
+    /* Satin ribbon unfolding / uncurling outward when cut */
+    .launch-screen.is-unfolded .ribbon-left {
+      transform: translateX(-96%) rotate(-10deg) scaleX(0.32) scaleY(1.28);
+      opacity: 0;
+    }
+
+    .launch-screen.is-unfolded .ribbon-right {
+      transform: translateX(96%) rotate(10deg) scaleX(0.32) scaleY(1.28);
+      opacity: 0;
+    }
+
+    /* Center Satin Bow & Gold Launch Medallion */
+    .ribbon-center-btn {
+      position: relative;
+      z-index: 25;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 0.65rem;
-      padding: 1rem 2.4rem;
+      padding: 0.95rem 2.15rem;
       border-radius: 999px;
-      border: 2px solid rgba(255, 255, 255, 0.35);
-      background: linear-gradient(135deg, var(--coral) 0%, var(--coral-deep) 100%);
-      color: #FFFFFF;
+      border: 2.5px solid var(--gold);
+      background: radial-gradient(circle at 30% 25%, #A62B43 0%, #6E1423 65%, #4A0B16 100%);
+      color: #FFF7EB;
       font-family: 'Nunito', sans-serif;
-      font-size: 1.18rem;
+      font-size: 1.12rem;
       font-weight: 800;
       letter-spacing: 0.02em;
       cursor: pointer;
-      box-shadow: 0 12px 28px rgba(165, 59, 59, 0.38);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      box-shadow:
+        0 12px 28px rgba(74, 11, 22, 0.45),
+        0 0 0 6px rgba(242, 210, 155, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.45s ease;
     }
 
-    .launch-btn:hover:not(:disabled) {
-      transform: translateY(-3px) scale(1.03);
-      box-shadow: 0 16px 34px rgba(165, 59, 59, 0.45);
+    .ribbon-center-btn:hover:not(:disabled) {
+      transform: scale(1.06);
+      box-shadow:
+        0 16px 34px rgba(74, 11, 22, 0.52),
+        0 0 0 9px rgba(242, 210, 155, 0.36);
     }
 
-    .launch-btn:disabled {
-      cursor: default;
-      transform: scale(1.02);
+    .launch-screen.is-unfolded .ribbon-center-btn {
+      transform: scale(0.86);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .scissors-icon {
+      transition: transform 0.25s ease;
+    }
+
+    .ribbon-center-btn:hover .scissors-icon {
+      transform: rotate(-18deg) scale(1.1);
     }
 
     .launch-status {
-      margin-top: 1rem;
+      min-height: 2.2rem;
       font-family: 'Caveat', cursive;
-      font-size: 1.5rem;
+      font-size: 1.75rem;
       font-weight: 700;
-      color: #5C7242;
-      min-height: 2rem;
+      color: var(--maroon);
+      z-index: 12;
+      transition: transform 0.4s ease;
     }
 
     .launch-mentors {
-      margin-top: 1.6rem;
+      margin-top: 0.85rem;
       display: inline-block;
-      padding: 0.48rem 1.15rem;
+      padding: 0.45rem 1.1rem;
       border-radius: 999px;
-      background: rgba(239, 224, 206, 0.78);
-      border: 1.5px solid var(--border-soft);
-      font-size: 0.88rem;
+      background: rgba(248, 238, 226, 0.82);
+      border: 1.5px solid rgba(110, 20, 35, 0.24);
+      font-size: 0.86rem;
       font-weight: 700;
       color: var(--text-muted);
+      z-index: 10;
     }
 
     .launch-credit {
-      margin-top: 1.35rem;
+      margin-top: 1rem;
       font-size: 0.84rem;
+      z-index: 10;
     }
 
     .launch-credit a {
@@ -177,40 +282,50 @@
     }
 
     .launch-credit a:hover {
-      color: var(--coral-deep);
+      color: var(--maroon);
       text-decoration: underline;
     }
   </style>
 </head>
 <body>
+  <div class="maroon-valance" aria-hidden="true"></div>
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
 
   <main id="launch-screen" class="launch-screen">
-    <div class="launch-content">
-      <span class="launch-tag">Welcome Makers &amp; Guests</span>
+    <div class="launch-header">
+      <span class="launch-tag">Grand Opening Ceremony</span>
       <img src="images/createara.png" alt="Create Ara Logo" class="launch-logo" />
-
-      <h1 class="launch-title">Ready to Unveil Create <span lang="ml">അറ</span></h1>
+      <h1 class="launch-title">Unfold the Ribbon for Create <span lang="ml">അറ</span></h1>
       <p class="launch-subtitle">
         Pipe Cleaner, Vision Board, Crochet, Clay Model, Paper Craft, Doodle, Painting, Embroidery &amp; Mehandi.
       </p>
-
-      <button type="button" id="launch-now-btn" class="launch-btn">
-        <span>Launch Create Ara</span>
-      </button>
-
-      <div id="launch-status" class="launch-status" aria-live="polite"></div>
-
-      <div class="launch-mentors">
-        Mentors: Minha Fathima &bull; Safwanan C &bull; Fathima Liya M
-      </div>
-
-      <p class="launch-credit">
-        <a href="https://www.linkedin.com/in/fathimafarhakk" target="_blank" rel="noopener noreferrer">
-          Developed with ❤️ by <strong>Fathima Farha KK</strong>
-        </a>
-      </p>
     </div>
+
+    <div class="ribbon-stage">
+      <div class="ribbon-half ribbon-left" aria-hidden="true"></div>
+      <div class="ribbon-half ribbon-right" aria-hidden="true"></div>
+      <button type="button" id="launch-now-btn" class="ribbon-center-btn">
+        <svg class="scissors-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/>
+          <line x1="20" y1="4" x2="8.12" y2="15.88"/>
+          <line x1="14.47" y1="14.48" x2="20" y2="20"/>
+          <line x1="8.12" y1="8.12" x2="12" y2="12"/>
+        </svg>
+        <span>Unfold Ribbon &amp; Launch</span>
+      </button>
+    </div>
+
+    <div id="launch-status" class="launch-status" aria-live="polite"></div>
+
+    <div class="launch-mentors">
+      Mentors: Minha Fathima Allippara &bull; Safwana C &bull; Fathima Liya M
+    </div>
+
+    <p class="launch-credit">
+      <a href="https://www.linkedin.com/in/fathimafarhakk" target="_blank" rel="noopener noreferrer">
+        Developed with ❤️ by <strong>Fathima Farha KK</strong>
+      </a>
+    </p>
   </main>
 
   <script>
@@ -230,16 +345,16 @@
         canvas.height = h * dpr;
         ctx.scale(dpr, dpr);
 
-        const colors = ['#C95655', '#7A915D', '#F6DEC3', '#DFAC8B', '#4A200E', '#EA827E'];
-        const pieces = Array.from({ length: 110 }, (_, i) => {
-          const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.9;
-          const speed = 7 + Math.random() * 11;
+        const colors = ['#6E1423', '#962238', '#F2D29B', '#6F8B48', '#DF7370', '#F6DEC3'];
+        const pieces = Array.from({ length: 130 }, (_, i) => {
+          const angle = -Math.PI / 2 + (Math.random() - 0.5) * 2.2;
+          const speed = 7 + Math.random() * 12;
           return {
-            x: w / 2 + (Math.random() - 0.5) * 80,
-            y: h * 0.56,
+            x: w / 2 + (Math.random() - 0.5) * 140,
+            y: h * 0.54,
             vx: Math.cos(angle) * speed,
             vy: Math.sin(angle) * speed - 2,
-            size: 6 + Math.random() * 7,
+            size: 6 + Math.random() * 8,
             rot: Math.random() * Math.PI * 2,
             vRot: (Math.random() - 0.5) * 0.25,
             color: colors[i % colors.length],
@@ -252,7 +367,7 @@
           pieces.forEach((p) => {
             p.x += p.vx;
             p.y += p.vy;
-            p.vy += 0.28;
+            p.vy += 0.26;
             p.vx *= 0.99;
             p.rot += p.vRot;
 
@@ -261,7 +376,7 @@
             ctx.rotate(p.rot);
             ctx.fillStyle = p.color;
             if (p.shape === 0) {
-              ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
+              ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.6);
             } else if (p.shape === 1) {
               ctx.beginPath();
               ctx.arc(0, 0, p.size * 0.42, 0, Math.PI * 2);
@@ -285,12 +400,11 @@
         if (launched) return;
         launched = true;
         btn.disabled = true;
-        btn.innerHTML = '<span>Launching Create Ara...</span>';
-        statusEl.textContent = "We're live! Welcome to Create Ara ✨";
+        screen.classList.add('is-unfolded');
+        statusEl.textContent = 'Create Ara is Now Officially Live ✨';
 
         try {
-          localStorage.setItem('createara_launched', '1');
-          // Reset welcome session so the 2-part logo reveal plays right on entry
+          localStorage.setItem('createara_ribbon_launched', '1');
           sessionStorage.removeItem('createara_welcomed_session');
         } catch (e) {}
 
@@ -300,8 +414,8 @@
           screen.classList.add('is-leaving');
           setTimeout(() => {
             window.location.href = 'index.html';
-          }, 520);
-        }, 1450);
+          }, 550);
+        }, 1700);
       }
 
       btn.addEventListener('click', triggerLaunch);

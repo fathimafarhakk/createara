@@ -116,6 +116,7 @@
 
     const enterBtn = document.getElementById('welcome-enter-btn');
     const video = document.getElementById('welcome-video');
+    const videoBg = document.getElementById('welcome-video-bg');
     let isClosing = false;
 
     modal.classList.remove('hidden');
@@ -128,9 +129,8 @@
         clearTimeout(welcomeTimerId);
         welcomeTimerId = null;
       }
-      if (video && typeof video.pause === 'function') {
-        video.pause();
-      }
+      if (video && typeof video.pause === 'function') video.pause();
+      if (videoBg && typeof videoBg.pause === 'function') videoBg.pause();
       document.documentElement.classList.remove('welcome-intro-active');
       modal.classList.add('is-closing');
       setTimeout(() => {
@@ -141,6 +141,7 @@
 
     if (video) {
       video.currentTime = 0;
+      if (videoBg) videoBg.currentTime = 0;
       video.addEventListener('ended', () => {
         welcomeTimerId = setTimeout(closeWelcome, 320);
       });
@@ -148,6 +149,9 @@
         welcomeTimerId = setTimeout(closeWelcome, 800);
       });
       const playPromise = video.play();
+      if (videoBg && typeof videoBg.play === 'function') {
+        videoBg.play().catch(() => {});
+      }
       if (playPromise && typeof playPromise.catch === 'function') {
         playPromise.catch(() => {
           // If browser blocks autoplay, close smoothly after fallback delay
@@ -162,7 +166,12 @@
 
     enterBtn.addEventListener('click', closeWelcome);
     modal.addEventListener('click', (e) => {
-      if (e.target === modal || e.target === video || e.target.classList.contains('welcome-stage')) {
+      if (
+        e.target === modal ||
+        e.target === video ||
+        e.target === videoBg ||
+        e.target.classList.contains('welcome-stage')
+      ) {
         closeWelcome();
       }
     });

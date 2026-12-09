@@ -327,6 +327,12 @@ window.CREATE_ARA_UI = (() => {
     return members
       .map((m) => {
         const initials = getInitials(m.name);
+        const nameHtml = m.instagram
+          ? `<a href="${escapeHtml(m.instagram)}" target="_blank" rel="noopener noreferrer" class="team-name-link" title="Visit ${escapeHtml(m.name)} on Instagram">
+               <span>${escapeHtml(m.name)}</span>
+               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+             </a>`
+          : escapeHtml(m.name);
         return `
           <article class="team-polaroid" style="--tilt:${escapeHtml(m.tilt || '0deg')}" data-accent="${escapeHtml(m.accent || 'coral')}">
             <div class="team-photo-ring">
@@ -339,7 +345,7 @@ window.CREATE_ARA_UI = (() => {
                 <span class="team-initials" style="display:none;" aria-hidden="true">${escapeHtml(initials)}</span>
               </div>
             </div>
-            <h3 class="team-name">${escapeHtml(m.name)}</h3>
+            <h3 class="team-name">${nameHtml}</h3>
             <p class="team-qual">${escapeHtml(m.qualification)}</p>
             <span class="team-role">${escapeHtml(m.role)}</span>
             <p class="team-bio">${escapeHtml(m.bio)}</p>
